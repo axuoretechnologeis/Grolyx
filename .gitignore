@@ -1,0 +1,13 @@
+node_modules
+.next
+.env
+.env.local
+.vercel
+coverage
+*.log
+next-env.d.ts
+.npm-cache
+.tmp
+
+.vercel
+.env*
