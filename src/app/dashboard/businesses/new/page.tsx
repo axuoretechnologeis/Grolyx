@@ -2,8 +2,8 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Building2 } from "lucide-react";
 import { auth } from "@/auth";
-import { DashboardShell } from "@/components/dashboard-shell";
-import { BusinessForm } from "@/components/business-form";
+import { DashboardShell } from "@/features/dashboard/dashboard-shell";
+import { BusinessForm } from "@/features/businesses/business-form";
 
 export default async function NewBusinessPage() {
   const session = await auth();

@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { auth } from "@/auth";
-import { dbConnect } from "@/lib/db";
-import { hashInviteToken } from "@/lib/tokens";
-import Business from "@/models/Business";
-import Invitation from "@/models/Invitation";
-import User from "@/models/User";
+import { dbConnect } from "@/server/db/connection";
+import { hashInviteToken } from "@/server/security/invite-tokens";
+import Business from "@/server/models/Business";
+import Invitation from "@/server/models/Invitation";
+import User from "@/server/models/User";
 
 export async function POST(request: Request) {
   let createdUserId: string | null = null;

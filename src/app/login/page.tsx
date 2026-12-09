@@ -1,4 +1,4 @@
-import { AuthPageFrame, LoginForm } from "@/components/auth-forms";
+import { AuthPageFrame, LoginForm } from "@/features/auth/auth-forms";
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ callbackUrl?: string; registered?: string; accepted?: string; role?: string }> }) {
   const params = await searchParams;

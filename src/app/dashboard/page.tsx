@@ -2,12 +2,12 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Activity, ArrowRight, ArrowUpRight, Building2, CircleDollarSign, Plus, Sparkles } from "lucide-react";
 import { auth } from "@/auth";
-import { DashboardShell } from "@/components/dashboard-shell";
+import { DashboardShell } from "@/features/dashboard/dashboard-shell";
 import { Button } from "@/components/ui/button";
 import { cn, formatCurrency, todayIsoDate } from "@/lib/utils";
-import { dbConnect } from "@/lib/db";
-import Business from "@/models/Business";
-import DailyReport from "@/models/DailyReport";
+import { dbConnect } from "@/server/db/connection";
+import Business from "@/server/models/Business";
+import DailyReport from "@/server/models/DailyReport";
 
 type Card = { id: string; name: string; industry: string; headCount: number; kpiCount: number; report: null | { metricsData: Record<string, unknown>; reportDate: string }; revenue: number };
 

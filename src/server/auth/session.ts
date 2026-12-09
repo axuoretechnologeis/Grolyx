@@ -1,5 +1,5 @@
 import { auth } from "@/auth";
-import User from "@/models/User";
+import User from "@/server/models/User";
 
 export async function requireRoleContext(role: "owner" | "head") {
   const session = await auth();

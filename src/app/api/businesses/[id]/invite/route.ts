@@ -2,10 +2,10 @@ import { NextResponse } from "next/server";
 import { Types } from "mongoose";
 import { Resend } from "resend";
 import { auth } from "@/auth";
-import { dbConnect } from "@/lib/db";
-import Business from "@/models/Business";
-import Invitation from "@/models/Invitation";
-import { createInviteToken, hashInviteToken } from "@/lib/tokens";
+import { dbConnect } from "@/server/db/connection";
+import Business from "@/server/models/Business";
+import Invitation from "@/server/models/Invitation";
+import { createInviteToken, hashInviteToken } from "@/server/security/invite-tokens";
 
 function escapeHtml(value: string) {
   return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
@@ -27,7 +27,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     await Invitation.updateMany({ businessId: business._id, status: "pending", expiresAt: { $lte: new Date() } }, { $set: { status: "expired" } });
     const pending = await Invitation.findOne({ businessId: business._id, status: "pending", expiresAt: { $gt: new Date() } });
     if (business.headIds.length || pending) return NextResponse.json({ error: "This business already has an active head or invitation. Revoke it before sending another." }, { status: 409 });
-    const existingUser = await (await import("@/models/User")).default.findOne({ email });
+    const existingUser = await (await import("@/server/models/User")).default.findOne({ email });
     const token = createInviteToken();
     const expiresAt = new Date(Date.now() + 48 * 60 * 60 * 1000);
     const invitation = await Invitation.create({ businessId: business._id, invitedBy: session.user.id, invitedEmail: email, token: hashInviteToken(token), status: "pending", expiresAt });

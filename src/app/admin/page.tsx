@@ -1,10 +1,10 @@
 import { redirect } from "next/navigation";
 import { Activity, Building2, Users } from "lucide-react";
 import { auth } from "@/auth";
-import { AdminUsersTable, type AdminUserRow } from "@/components/admin-users-table";
-import { dbConnect } from "@/lib/db";
-import Business from "@/models/Business";
-import User from "@/models/User";
+import { AdminUsersTable, type AdminUserRow } from "@/features/admin/admin-users-table";
+import { dbConnect } from "@/server/db/connection";
+import Business from "@/server/models/Business";
+import User from "@/server/models/User";
 
 export const dynamic = "force-dynamic";
 

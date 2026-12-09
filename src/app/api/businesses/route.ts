@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { dbConnect } from "@/lib/db";
-import { requireRoleContext } from "@/lib/session";
-import Business from "@/models/Business";
-import type { KpiInput, KpiType } from "@/lib/templates";
+import { dbConnect } from "@/server/db/connection";
+import { requireRoleContext } from "@/server/auth/session";
+import Business from "@/server/models/Business";
+import type { KpiInput, KpiType } from "@/features/businesses/templates";
 
 const allowedTypes: KpiType[] = ["currency", "number", "percentage", "text"];
 function cleanKpis(value: unknown): Array<KpiInput & { id?: string }> | null {

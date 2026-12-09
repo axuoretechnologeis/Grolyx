@@ -2,12 +2,12 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowRight, Building2, ClipboardCheck, Clock3 } from "lucide-react";
 import { auth } from "@/auth";
-import { DashboardShell } from "@/components/dashboard-shell";
-import { ReportForm } from "@/components/report-form";
-import { dbConnect } from "@/lib/db";
+import { DashboardShell } from "@/features/dashboard/dashboard-shell";
+import { ReportForm } from "@/features/reports/report-form";
+import { dbConnect } from "@/server/db/connection";
 import { todayIsoDate } from "@/lib/utils";
-import Business from "@/models/Business";
-import DailyReport from "@/models/DailyReport";
+import Business from "@/server/models/Business";
+import DailyReport from "@/server/models/DailyReport";
 
 export default async function HeadDashboardPage() {
   const session = await auth();

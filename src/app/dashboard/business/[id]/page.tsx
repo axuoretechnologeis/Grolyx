@@ -1,13 +1,13 @@
 import { notFound, redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { Types } from "mongoose";
-import { BusinessWorkspace, type BusinessView, type ReportView } from "@/components/business-workspace";
-import { DashboardShell } from "@/components/dashboard-shell";
-import { dbConnect } from "@/lib/db";
-import Business from "@/models/Business";
-import DailyReport from "@/models/DailyReport";
-import Invitation from "@/models/Invitation";
-import User from "@/models/User";
+import { BusinessWorkspace, type BusinessView, type ReportView } from "@/features/businesses/business-workspace";
+import { DashboardShell } from "@/features/dashboard/dashboard-shell";
+import { dbConnect } from "@/server/db/connection";
+import Business from "@/server/models/Business";
+import DailyReport from "@/server/models/DailyReport";
+import Invitation from "@/server/models/Invitation";
+import User from "@/server/models/User";
 
 export default async function BusinessDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const session = await auth();

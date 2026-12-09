@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import { Types } from "mongoose";
 import { auth } from "@/auth";
-import { dbConnect } from "@/lib/db";
-import Business from "@/models/Business";
-import Invitation from "@/models/Invitation";
+import { dbConnect } from "@/server/db/connection";
+import Business from "@/server/models/Business";
+import Invitation from "@/server/models/Invitation";
 
 export async function POST(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   const session = await auth();

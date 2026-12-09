@@ -34,3 +34,13 @@ All protected API routes resolve the session and query ownership or business-hea
 ## Admin dashboard
 
 Register an account, then add its email to ADMIN_EMAILS in Vercel (and redeploy) to allow Admin sign-in at /login. The server checks this allowlist on sign-in and on /admin. Subscription, activity, and account suspension fields are placeholders until those backend features are added.
+
+## Project structure
+
+- `src/app` contains Next.js pages, layouts, and API route handlers.
+- `src/features` groups interface and domain code by product area, such as auth, businesses, reports, and landing pages.
+- `src/components/ui` contains reusable UI primitives.
+- `src/server` contains database connections, authentication helpers, security utilities, and data models.
+- `src/lib` contains cross-feature helpers.
+- `src/types` contains shared TypeScript declarations.
+- `public` contains static assets.

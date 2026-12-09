@@ -6,8 +6,8 @@ import {
   Check,
   ShieldCheck,
 } from "lucide-react";
-import { LandingNavbar } from "@/components/landing-navbar";
-import { HeroIllustration } from "@/components/hero-illustration";
+import { LandingNavbar } from "@/features/landing/landing-navbar";
+import { HeroIllustration } from "@/features/landing/hero-illustration";
 
 const securityPoints = [
   "Owner and head access checked on every request",

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Plus, Save, Trash2 } from "lucide-react";
-import { KPI_TEMPLATES, type KpiType } from "@/lib/templates";
+import { KPI_TEMPLATES, type KpiType } from "@/features/businesses/templates";
 import { Button } from "@/components/ui/button";
 import { Input, Textarea } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";

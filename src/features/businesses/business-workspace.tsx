@@ -4,13 +4,13 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Activity, ArrowLeft, Building2, Check, Clock3, ExternalLink, LoaderCircle, Mail, Pencil, Search, ShieldCheck, Trash2, UserRound } from "lucide-react";
-import { AnalyticsChart } from "@/components/analytics-chart";
-import { BusinessForm } from "@/components/business-form";
+import { AnalyticsChart } from "@/features/analytics/analytics-chart";
+import { BusinessForm } from "@/features/businesses/business-form";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { formatCurrency } from "@/lib/utils";
-import type { KpiType } from "@/lib/templates";
+import type { KpiType } from "@/features/businesses/templates";
 
 export type BusinessView = {
   id: string;

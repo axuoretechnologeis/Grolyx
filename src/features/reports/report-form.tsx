@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CalendarDays, Check, LoaderCircle, Save } from "lucide-react";
-import type { KpiType } from "@/lib/templates";
+import type { KpiType } from "@/features/businesses/templates";
 import { Button } from "@/components/ui/button";
 import { Input, Textarea } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";

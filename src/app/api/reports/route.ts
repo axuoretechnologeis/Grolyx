@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import { Types } from "mongoose";
-import { dbConnect } from "@/lib/db";
-import { requireRoleContext } from "@/lib/session";
+import { dbConnect } from "@/server/db/connection";
+import { requireRoleContext } from "@/server/auth/session";
 import { isIsoDate, todayIsoDate } from "@/lib/utils";
-import Business from "@/models/Business";
-import DailyReport from "@/models/DailyReport";
+import Business from "@/server/models/Business";
+import DailyReport from "@/server/models/DailyReport";
 
 export async function GET(request: Request) {
   const context = await requireRoleContext("head");
