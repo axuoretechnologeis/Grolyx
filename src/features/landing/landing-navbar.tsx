@@ -15,10 +15,13 @@ const navItems = [
 export function LandingNavbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("");
+  const [active, setActive] = useState("#hero");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      if (window.scrollY < 120) setActive("#hero");
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -34,7 +37,8 @@ export function LandingNavbar() {
         const inView = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (inView) setActive("#" + inView.target.id);
+        if (window.scrollY < 120) setActive("#hero");
+        else if (inView) setActive("#" + inView.target.id);
       },
       { rootMargin: "-40% 0px -50% 0px", threshold: [0, 0.25, 0.5, 1] },
     );
@@ -64,37 +68,37 @@ export function LandingNavbar() {
       className={cn(
         "sticky top-0 z-50 w-full transition-all duration-300",
         scrolled || open
-          ? "border-b border-white/[0.08] bg-background/80 shadow-[0_10px_40px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl"
-          : "border-b border-transparent bg-transparent",
+          ? "border-b border-[#e6dec9] bg-[#fbf8ef] shadow-[0_10px_40px_-25px_rgba(22,54,35,.18)]"
+          : "border-b border-[#efe9d9] bg-[#fbf8ef]",
       )}
     >
-      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-6 px-5 sm:px-8 lg:h-[76px]">
+      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-6 px-5 sm:px-8 lg:h-[86px]">
         <Link
           href="/"
           aria-label="Grolyx home"
-          className="flex h-11 shrink-0 items-center rounded-md transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex h-11 shrink-0 items-center rounded-md transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c59b28]"
         >
-          <Image src="/logo.png" alt="Grolyx" width={1600} height={533} priority className="h-9 w-[108px] object-contain sm:h-10 sm:w-[120px]" />
+          <Image src="/grolyx-header-logo.png" alt="Grolyx" width={183} height={51} priority className="h-10 w-[146px] object-contain sm:h-12 sm:w-[166px]" />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-2 md:flex lg:gap-5">
           {navItems.map(({ label, href }) => {
             const isActive = active === href;
             return (
               <a
-                key={href}
+                key={label}
                 href={href}
                 aria-current={isActive ? "true" : undefined}
                 className={cn(
-                  "relative inline-flex min-h-11 items-center rounded-lg px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                  isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground",
+                  "relative inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c59b28]",
+                  isActive ? "text-[#0b3020]" : "text-[#26372d] hover:text-[#0b5a32]",
                 )}
               >
                 {label}
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "absolute inset-x-3.5 -bottom-px h-px bg-gradient-to-r from-transparent via-primary to-transparent transition-opacity",
+                    "absolute inset-x-3.5 -bottom-px h-[2px] rounded-full bg-[#be9023] transition-opacity",
                     isActive ? "opacity-100" : "opacity-0",
                   )}
                 />
@@ -105,16 +109,10 @@ export function LandingNavbar() {
 
         <div className="hidden items-center gap-2 md:flex">
           <Link
-            href="/login"
-            className="inline-flex min-h-11 items-center rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            Sign in
-          </Link>
-          <Link
             href="/register"
-            className="btn-gold group inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold text-primary-foreground transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="landing-nav-cta group inline-flex h-11 items-center gap-2 rounded-full px-6 text-sm font-semibold transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c59b28] focus-visible:ring-offset-2"
           >
-            Get started
+            Get Started
             <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>
@@ -125,7 +123,7 @@ export function LandingNavbar() {
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-foreground transition-colors hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-[#dfd4b9] bg-white/60 text-[#0b3020] transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c59b28] md:hidden"
         >
           {open ? <X size={19} /> : <Menu size={19} />}
         </button>
@@ -135,33 +133,33 @@ export function LandingNavbar() {
         id="mobile-nav"
         inert={!open}
         className={cn(
-          "overflow-hidden border-t border-white/[0.06] bg-background/95 backdrop-blur-xl transition-[max-height,opacity] duration-300 md:hidden",
+          "overflow-hidden border-t border-[#e6dec9] bg-[#fbf8ef]/95 backdrop-blur-xl transition-[max-height,opacity] duration-300 md:hidden",
           open ? "max-h-96 opacity-100" : "max-h-0 border-transparent opacity-0",
         )}
       >
         <nav aria-label="Mobile" className="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-4 sm:px-8">
           {navItems.map(({ label, href }) => (
             <a
-              key={href}
+              key={label}
               href={href}
               onClick={() => setOpen(false)}
-              className="flex min-h-11 items-center rounded-xl px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-white/[0.05] hover:text-foreground"
+              className="flex min-h-11 items-center rounded-xl px-3 text-sm font-medium text-[#26372d] transition-colors hover:bg-white/70 hover:text-[#0b5a32]"
             >
               {label}
             </a>
           ))}
-          <div className="mt-3 flex flex-col gap-2 border-t border-white/[0.06] pt-4">
+          <div className="mt-3 flex flex-col gap-2 border-t border-[#e6dec9] pt-4">
             <Link
               href="/login"
               onClick={() => setOpen(false)}
-              className="inline-flex h-11 items-center justify-center rounded-full border border-white/10 text-sm font-semibold text-foreground"
+              className="inline-flex h-11 items-center justify-center rounded-full border border-[#d9cda9] text-sm font-semibold text-[#153422]"
             >
               Sign in
             </Link>
             <Link
               href="/register"
               onClick={() => setOpen(false)}
-              className="btn-gold inline-flex h-11 items-center justify-center gap-2 rounded-full text-sm font-semibold text-primary-foreground"
+              className="landing-button-primary inline-flex h-11 items-center justify-center gap-2 rounded-full text-sm font-semibold text-white"
             >
               Get started <ArrowRight size={15} />
             </Link>
