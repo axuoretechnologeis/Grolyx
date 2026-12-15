@@ -3,7 +3,6 @@ import { redirect } from "next/navigation";
 import { Activity, ArrowRight, ArrowUpRight, Building2, CircleDollarSign, Plus, Sparkles } from "lucide-react";
 import { auth } from "@/auth";
 import { DashboardShell } from "@/features/dashboard/dashboard-shell";
-import { Button } from "@/components/ui/button";
 import { cn, formatCurrency, todayIsoDate } from "@/lib/utils";
 import { dbConnect } from "@/server/db/connection";
 import Business from "@/server/models/Business";
@@ -32,30 +31,61 @@ export default async function DashboardPage() {
   const submitted = cards.filter((business) => business.report).length;
   return <DashboardShell active="overview">
     <div className="mx-auto max-w-6xl">
-      <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-        <div><p className="text-xs font-semibold uppercase tracking-[.18em] text-primary">Owner overview</p><h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Your portfolio, at a glance.</h1><p className="mt-3 max-w-2xl text-muted-foreground">Today’s numbers and reporting status across your businesses.</p></div>
-        <Link href="/dashboard/businesses/new"><Button><Plus size={16} /> Add a business</Button></Link>
-      </div>
-      <div className="mb-7 grid gap-3 sm:grid-cols-3">
-        <div className="rounded-2xl border border-border bg-card p-5"><div className="flex items-center justify-between"><p className="text-sm text-muted-foreground">Revenue today</p><CircleDollarSign size={17} className="text-primary" /></div><p className="mt-3 text-2xl font-semibold tracking-tight">{formatCurrency(totalRevenue)}</p><p className="mt-1 text-xs text-muted-foreground">Across reports received today</p></div>
-        <div className="rounded-2xl border border-border bg-card p-5"><div className="flex items-center justify-between"><p className="text-sm text-muted-foreground">Submissions today</p><Activity size={17} className="text-primary" /></div><p className="mt-3 text-2xl font-semibold tracking-tight">{submitted}<span className="text-base font-medium text-muted-foreground"> / {cards.length}</span></p><p className="mt-1 text-xs text-muted-foreground">Business heads reporting today</p></div>
-        <div className="rounded-2xl border border-border bg-card p-5"><div className="flex items-center justify-between"><p className="text-sm text-muted-foreground">Active businesses</p><Building2 size={17} className="text-primary" /></div><p className="mt-3 text-2xl font-semibold tracking-tight">{cards.length}</p><p className="mt-1 text-xs text-muted-foreground">In your workspace</p></div>
-      </div>
-      <div className="mb-4 flex items-center justify-between"><div><h2 className="text-lg font-semibold">Your businesses</h2><p className="mt-1 text-sm text-muted-foreground">Open a business to explore reports and settings.</p></div><span className="rounded-full border border-border bg-card px-3 py-1.5 text-xs text-muted-foreground">{cards.length} active</span></div>
-      {cards.length ? <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {cards.map((business) => {
-          const status = business.report ? "submitted" : business.headCount ? "pending" : "none";
-          return <Link key={business.id} href={"/dashboard/business/" + business.id} className="group rounded-2xl border border-border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-glow">
-            <div className="flex items-start justify-between"><div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-background text-primary"><Building2 size={19} /></div><ArrowUpRight size={17} className="text-muted-foreground transition-colors group-hover:text-primary" /></div>
-            <p className="mt-5 text-xs uppercase tracking-[.14em] text-muted-foreground">{business.industry}</p><h3 className="mt-1 truncate text-lg font-semibold">{business.name}</h3>
-            <div className="mt-5 flex items-center justify-between gap-3 border-t border-border pt-4"><div><p className="text-[11px] text-muted-foreground">Today</p><p className="mt-1 text-sm font-semibold">{business.report ? (business.revenue ? formatCurrency(business.revenue) : "Report received") : "Awaiting update"}</p></div>
-              <span className={cn("inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[11px] font-medium", status === "submitted" ? "border-emerald/20 bg-emerald/10 text-emerald" : status === "pending" ? "border-primary/20 bg-primary/10 text-primary" : "border-border bg-background text-muted-foreground")}><span className={cn("h-1.5 w-1.5 rounded-full", status === "submitted" ? "bg-emerald" : status === "pending" ? "bg-primary" : "bg-muted-foreground")} />{status === "submitted" ? "Submitted today" : status === "pending" ? "Pending report" : "No head appointed"}</span>
-            </div>
-            <div className="mt-4 flex items-center gap-4 text-xs text-muted-foreground"><span>{business.kpiCount} daily metrics</span><span>{business.headCount ? "Head appointed" : "No active head"}</span></div>
-          </Link>;
-        })}
-        <Link href="/dashboard/businesses/new" className="flex min-h-60 flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-background/40 p-6 text-center transition-colors hover:border-primary/40 hover:bg-primary/5"><div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-border bg-card text-primary"><Plus size={19} /></div><p className="mt-4 font-semibold">Add another business</p><p className="mt-2 max-w-xs text-sm leading-6 text-muted-foreground">Give your next team a shared place for daily reporting.</p><span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary">Create business <ArrowRight size={15} /></span></Link>
-      </div> : <div className="rounded-3xl border border-dashed border-border bg-card/50 px-5 py-16 text-center sm:px-10"><div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary"><Sparkles size={23} /></div><h2 className="mt-5 text-xl font-semibold">Start with one business</h2><p className="mx-auto mt-2 max-w-lg leading-6 text-muted-foreground">Add the company and the daily metrics you want to follow. You can invite a business head whenever you’re ready.</p><Link href="/dashboard/businesses/new" className="mt-6 inline-flex"><Button><Plus size={16} /> Add your first business</Button></Link></div>}
+      <section aria-labelledby="overview-title" className="relative mb-7 overflow-hidden rounded-[28px] border border-white/[0.09] bg-[linear-gradient(125deg,rgba(255,255,255,0.055),rgba(255,255,255,0.012))] px-5 py-7 shadow-[0_24px_80px_-48px_rgba(0,0,0,0.9)] sm:px-8 sm:py-8">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 hero-grid opacity-20" />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-32 h-72 w-72 rounded-full bg-primary/10 blur-[100px]" />
+        <div className="relative flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div className="min-w-0">
+            <p className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[.2em] text-primary"><span aria-hidden="true" className="h-px w-6 bg-primary/60" />Owner overview</p>
+            <h1 id="overview-title" className="mt-4 text-balance text-3xl font-semibold leading-tight tracking-[-0.035em] sm:text-4xl">Your portfolio, <span className="bg-gradient-to-r from-[#ffe9a3] via-primary to-[#e8b900] bg-clip-text text-transparent">at a glance.</span></h1>
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base">Today’s numbers and reporting status across your businesses.</p>
+          </div>
+          <Link href="/dashboard/businesses/new" className="btn-gold group inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold text-primary-foreground transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:w-auto"><Plus size={16} /> Add a business</Link>
+        </div>
+      </section>
+
+      <section aria-label="Portfolio summary" className="mb-9 grid gap-3 sm:grid-cols-3">
+        <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[linear-gradient(145deg,rgba(255,255,255,0.045),rgba(255,255,255,0.012))] p-5">
+          <div aria-hidden="true" className="absolute -right-8 -top-12 h-28 w-28 rounded-full bg-primary/[0.07] blur-3xl" />
+          <div className="relative flex items-center justify-between gap-3"><p className="text-sm font-medium text-muted-foreground">Revenue today</p><span className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary/15 bg-primary/[0.08] text-primary"><CircleDollarSign size={18} /></span></div>
+          <p className="relative mt-4 text-2xl font-semibold tracking-tight sm:text-3xl">{formatCurrency(totalRevenue)}</p><p className="relative mt-1.5 text-xs text-muted-foreground">Across reports received today</p>
+        </div>
+        <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[linear-gradient(145deg,rgba(255,255,255,0.045),rgba(255,255,255,0.012))] p-5">
+          <div aria-hidden="true" className="absolute -right-8 -top-12 h-28 w-28 rounded-full bg-primary/[0.07] blur-3xl" />
+          <div className="relative flex items-center justify-between gap-3"><p className="text-sm font-medium text-muted-foreground">Submissions today</p><span className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary/15 bg-primary/[0.08] text-primary"><Activity size={18} /></span></div>
+          <p className="relative mt-4 text-2xl font-semibold tracking-tight sm:text-3xl">{submitted}<span className="ml-1 text-base font-medium text-muted-foreground">/ {cards.length}</span></p><p className="relative mt-1.5 text-xs text-muted-foreground">Business heads reporting today</p>
+        </div>
+        <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[linear-gradient(145deg,rgba(255,255,255,0.045),rgba(255,255,255,0.012))] p-5">
+          <div aria-hidden="true" className="absolute -right-8 -top-12 h-28 w-28 rounded-full bg-primary/[0.07] blur-3xl" />
+          <div className="relative flex items-center justify-between gap-3"><p className="text-sm font-medium text-muted-foreground">Active businesses</p><span className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary/15 bg-primary/[0.08] text-primary"><Building2 size={18} /></span></div>
+          <p className="relative mt-4 text-2xl font-semibold tracking-tight sm:text-3xl">{cards.length}</p><p className="relative mt-1.5 text-xs text-muted-foreground">In your workspace</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="businesses-title">
+        <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div><p className="text-[10px] font-semibold uppercase tracking-[.2em] text-primary/85">Workspace</p><h2 id="businesses-title" className="mt-1.5 text-xl font-semibold tracking-tight">Your businesses</h2><p className="mt-1 text-sm text-muted-foreground">Open a business to explore reports and settings.</p></div>
+          <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-2 text-xs font-medium text-muted-foreground"><span className="h-1.5 w-1.5 rounded-full bg-primary" />{cards.length} active</span>
+        </div>
+        {cards.length ? <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {cards.map((business) => {
+            const status = business.report ? "submitted" : business.headCount ? "pending" : "none";
+            return <Link key={business.id} href={"/dashboard/business/" + business.id} className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[linear-gradient(145deg,rgba(255,255,255,0.045),rgba(255,255,255,0.012))] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 h-36 w-36 rounded-full bg-primary/[0.055] blur-3xl transition-opacity group-hover:opacity-100" />
+              <div className="relative flex items-start justify-between"><div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/[0.08] bg-background/70 text-primary transition-colors group-hover:border-primary/20 group-hover:bg-primary/[0.08]"><Building2 size={19} /></div><ArrowUpRight size={17} className="text-muted-foreground transition-colors group-hover:text-primary" /></div>
+              <p className="relative mt-5 text-[10px] font-semibold uppercase tracking-[.17em] text-muted-foreground">{business.industry}</p><h3 className="relative mt-1 truncate text-lg font-semibold tracking-tight">{business.name}</h3>
+              <div className="relative mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] pt-4"><div><p className="text-[11px] text-muted-foreground">Today</p><p className="mt-1 text-sm font-semibold">{business.report ? (business.revenue ? formatCurrency(business.revenue) : "Report received") : "Awaiting update"}</p></div>
+                <span className={cn("inline-flex min-h-8 items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[11px] font-medium", status === "submitted" ? "border-emerald/20 bg-emerald/10 text-emerald" : status === "pending" ? "border-primary/20 bg-primary/[0.08] text-primary" : "border-white/[0.08] bg-white/[0.025] text-muted-foreground")}><span className={cn("h-1.5 w-1.5 rounded-full", status === "submitted" ? "bg-emerald" : status === "pending" ? "bg-primary" : "bg-muted-foreground")} />{status === "submitted" ? "Submitted today" : status === "pending" ? "Pending report" : "No head appointed"}</span>
+              </div>
+              <div className="relative mt-4 flex items-center gap-4 text-xs text-muted-foreground"><span>{business.kpiCount} daily metrics</span><span aria-hidden="true" className="h-1 w-1 rounded-full bg-white/20" /><span>{business.headCount ? "Head appointed" : "No active head"}</span></div>
+            </Link>;
+          })}
+          <Link href="/dashboard/businesses/new" className="group flex min-h-60 flex-col items-center justify-center rounded-2xl border border-dashed border-white/[0.15] bg-white/[0.015] p-6 text-center transition-all hover:border-primary/35 hover:bg-primary/[0.035] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"><div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/[0.09] bg-background/70 text-primary transition-all group-hover:border-primary/25 group-hover:bg-primary/[0.08]"><Plus size={19} /></div><p className="mt-4 font-semibold">Add another business</p><p className="mt-2 max-w-xs text-sm leading-6 text-muted-foreground">Give your next team a shared place for daily reporting.</p><span className="mt-4 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-primary">Create business <ArrowRight size={15} /></span></Link>
+        </div> : <div className="relative overflow-hidden rounded-[28px] border border-dashed border-white/[0.14] bg-[linear-gradient(145deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01))] px-5 py-14 text-center sm:px-10">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 hero-grid opacity-15" /><div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-0 h-52 w-52 -translate-x-1/2 rounded-full bg-primary/[0.08] blur-[90px]" />
+          <div className="relative mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-primary/20 bg-primary/[0.08] text-primary"><Sparkles size={23} /></div><h2 className="relative mt-5 text-xl font-semibold">Start with one business</h2><p className="relative mx-auto mt-2 max-w-lg leading-6 text-muted-foreground">Add the company and daily metrics you want to follow. You can invite a business head whenever you’re ready.</p><Link href="/dashboard/businesses/new" className="btn-gold relative mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold text-primary-foreground transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"><Plus size={16} /> Add your first business</Link>
+        </div>}
+      </section>
     </div>
   </DashboardShell>;
 }
