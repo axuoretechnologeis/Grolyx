@@ -14,7 +14,7 @@ export function AnalyticsChart({ points, metricName, currency }: { points: Point
     : points.slice(-range), [points, range, fromDate, toDate]);
   const formatter = (value: number) => currency ? "$" + new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(value) : new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(value);
   return (
-    <section className="rounded-2xl border border-border bg-card p-4 sm:p-6">
+    <section className="dashboard-surface rounded-2xl p-4 sm:p-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div><p className="text-sm font-semibold">{metricName} trend</p><p className="mt-1 text-xs text-muted-foreground">Daily submissions for this business</p></div>
         <div className="inline-flex w-fit rounded-xl border border-border bg-background p-1" aria-label="Chart date range">
@@ -26,11 +26,11 @@ export function AnalyticsChart({ points, metricName, currency }: { points: Point
       {visible.length ? <div className="mt-6 h-64 w-full">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={visible} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
-            <CartesianGrid stroke="#1F232B" vertical={false} />
-            <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: "#9CA3AF", fontSize: 11 }} tickFormatter={(value: string) => value.slice(5)} minTickGap={22} />
-            <YAxis axisLine={false} tickLine={false} tick={{ fill: "#9CA3AF", fontSize: 11 }} tickFormatter={formatter} width={65} />
-            <Tooltip contentStyle={{ background: "#111317", border: "1px solid #1F232B", borderRadius: 12, color: "#F5F3EF" }} labelStyle={{ color: "#9CA3AF", marginBottom: 4 }} formatter={(value) => [formatter(Number(value)), metricName]} />
-            <Line type="monotone" dataKey="value" stroke="#FFC900" strokeWidth={2.5} dot={{ r: 3, strokeWidth: 0, fill: "#FFC900" }} activeDot={{ r: 5, stroke: "#08090B", strokeWidth: 2 }} connectNulls />
+            <CartesianGrid stroke="#e5ddc8" vertical={false} />
+            <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: "#687568", fontSize: 11 }} tickFormatter={(value: string) => value.slice(5)} minTickGap={22} />
+            <YAxis axisLine={false} tickLine={false} tick={{ fill: "#687568", fontSize: 11 }} tickFormatter={formatter} width={65} />
+            <Tooltip cursor={{ stroke: "#cfc4a6", strokeWidth: 1 }} contentStyle={{ background: "#fffdf7", border: "1px solid #d9cfae", borderRadius: 12, color: "#183323", boxShadow: "0 12px 30px rgba(45,70,47,.12)" }} labelStyle={{ color: "#687568", marginBottom: 4 }} formatter={(value) => [formatter(Number(value)), metricName]} />
+            <Line type="monotone" dataKey="value" stroke="#1b5d3d" strokeWidth={2.5} dot={{ r: 3, strokeWidth: 0, fill: "#b48415" }} activeDot={{ r: 5, stroke: "#fbf8ef", strokeWidth: 2 }} connectNulls />
           </LineChart>
         </ResponsiveContainer>
       </div> : <div className="mt-6 flex h-64 items-center justify-center rounded-xl border border-dashed border-border text-sm text-muted-foreground">No numeric reports yet. Your trend will appear after a submission.</div>}

@@ -3,24 +3,24 @@
 @tailwind utilities;
 
 :root {
-  --background: 220 16% 4%;
-  --foreground: 40 20% 95%;
-  --card: 220 15% 8%;
-  --card-foreground: 40 20% 95%;
-  --popover: 220 15% 8%;
-  --popover-foreground: 40 20% 95%;
-  --primary: 47 100% 50%;
-  --primary-foreground: 220 16% 4%;
-  --secondary: 220 14% 12%;
-  --secondary-foreground: 40 20% 95%;
-  --muted: 220 15% 8%;
-  --muted-foreground: 220 9% 65%;
-  --accent: 222 15% 13%;
-  --accent-foreground: 40 20% 95%;
-  --border: 220 14% 15%;
-  --input: 220 14% 15%;
-  --ring: 47 100% 50%;
-  color-scheme: dark;
+  --background: 42 70% 97%;
+  --foreground: 150 48% 12%;
+  --card: 42 72% 99%;
+  --card-foreground: 150 48% 12%;
+  --popover: 42 72% 99%;
+  --popover-foreground: 150 48% 12%;
+  --primary: 148 48% 28%;
+  --primary-foreground: 42 70% 98%;
+  --secondary: 45 45% 91%;
+  --secondary-foreground: 150 48% 12%;
+  --muted: 45 35% 91%;
+  --muted-foreground: 145 11% 39%;
+  --accent: 90 27% 90%;
+  --accent-foreground: 150 48% 12%;
+  --border: 42 32% 83%;
+  --input: 42 32% 83%;
+  --ring: 43 72% 43%;
+  color-scheme: light;
 }
 
 * { border-color: hsl(var(--border)); }
@@ -28,58 +28,41 @@ html { width: 100%; scroll-behavior: smooth; }
 body {
   min-height: 100vh;
   background:
-    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(255, 201, 0, .045), transparent 60%),
-    hsl(var(--background));
+    radial-gradient(ellipse 75% 45% at 92% -10%, rgba(79, 128, 77, .13), transparent 65%),
+    radial-gradient(ellipse 60% 35% at 0% 20%, rgba(212, 185, 103, .10), transparent 70%),
+    #fbf8ef;
   color: hsl(var(--foreground));
   font-family: var(--font-geist), Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-feature-settings: "cv11", "ss01";
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-::selection { background: rgba(255, 201, 0, .24); color: #fff; }
+::selection { background: rgba(190, 144, 35, .28); color: #173a28; }
 a, button { touch-action: manipulation; }
 button:disabled { cursor: not-allowed; opacity: .55; }
 
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: hsl(var(--background)); }
-::-webkit-scrollbar-thumb { background: #2b2f36; border: 2px solid hsl(var(--background)); border-radius: 99px; }
-::-webkit-scrollbar-thumb:hover { background: #3a3f48; }
+::-webkit-scrollbar-thumb { background: #c6bc9e; border: 2px solid hsl(var(--background)); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #a99d7d; }
 
 .hero-grid {
   background-image:
-    linear-gradient(to right, rgba(255,255,255,.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255,255,255,.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(25, 83, 49, .055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(25, 83, 49, .055) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, black 20%, transparent 78%);
 }
 .hero-wash {
   background:
-    radial-gradient(ellipse at 72% 28%, rgba(255, 201, 0, .12), transparent 45%),
-    radial-gradient(ellipse at 15% 0%, rgba(255, 201, 0, .07), transparent 48%);
+    radial-gradient(ellipse at 72% 28%, rgba(68, 124, 71, .14), transparent 45%),
+    radial-gradient(ellipse at 15% 0%, rgba(211, 183, 98, .17), transparent 48%);
 }
 .soft-scrollbar::-webkit-scrollbar { width: 8px; height: 8px; }
-.soft-scrollbar::-webkit-scrollbar-thumb { background: #30343c; border-radius: 99px; }
+.soft-scrollbar::-webkit-scrollbar-thumb { background: #c6bc9e; border-radius: 99px; }
 
-/* The marketing page has its own palette so signed-in product screens keep the charcoal theme. */
+/* Brand colors and surfaces are shared by every Grolyx page. */
 .landing-page {
-  --background: 42 70% 97%;
-  --foreground: 150 48% 12%;
-  --card: 42 72% 98%;
-  --card-foreground: 150 48% 12%;
-  --popover: 42 72% 98%;
-  --popover-foreground: 150 48% 12%;
-  --primary: 43 72% 43%;
-  --primary-foreground: 0 0% 100%;
-  --secondary: 45 45% 91%;
-  --secondary-foreground: 150 48% 12%;
-  --muted: 45 35% 91%;
-  --muted-foreground: 148 10% 37%;
-  --accent: 45 45% 91%;
-  --accent-foreground: 150 48% 12%;
-  --border: 42 32% 83%;
-  --input: 42 32% 83%;
-  --ring: 43 72% 43%;
-  color-scheme: light;
   background-color: #fbf8ef;
   background-image: linear-gradient(rgba(251, 248, 239, .16), rgba(251, 248, 239, .16)), url("/landing-background.png");
   background-position: center top;
@@ -232,24 +215,6 @@ button:disabled { cursor: not-allowed; opacity: .55; }
 .landing-page #contact > div:last-child { position: relative; z-index: 1; }
 
 .landing-auth {
-  --background: 42 65% 98%;
-  --foreground: 150 43% 14%;
-  --card: 42 72% 99%;
-  --card-foreground: 150 43% 14%;
-  --popover: 42 72% 99%;
-  --popover-foreground: 150 43% 14%;
-  --primary: 148 48% 28%;
-  --primary-foreground: 42 70% 98%;
-  --secondary: 45 38% 92%;
-  --secondary-foreground: 150 43% 14%;
-  --muted: 92 20% 92%;
-  --muted-foreground: 145 11% 39%;
-  --accent: 90 27% 90%;
-  --accent-foreground: 150 43% 14%;
-  --border: 42 30% 81%;
-  --input: 42 30% 81%;
-  --ring: 43 67% 43%;
-  color-scheme: light;
   color: #173a28;
   background: #f8f5e9;
 }
@@ -303,18 +268,26 @@ button:disabled { cursor: not-allowed; opacity: .55; }
 }
 
 .btn-gold {
-  background-image: linear-gradient(180deg, #ffdf62 0%, #ffc900 52%, #eeb700 100%);
+  background-image: linear-gradient(145deg, #26724a 0%, #1b5d3d 60%, #164a32 100%);
   box-shadow:
-    0 14px 40px -10px rgba(255, 201, 0, .55),
-    inset 0 1px 0 rgba(255, 255, 255, .38);
+    0 8px 20px rgba(31, 78, 47, .18),
+    inset 0 1px 0 rgba(255, 255, 255, .22);
 }
-.btn-gold:hover { filter: brightness(1.05); }
+.btn-gold:hover { filter: brightness(1.08); }
 
 .dashboard-surface {
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, .08);
-  background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+  border: 1px solid rgba(204, 190, 144, .62);
+  background: linear-gradient(145deg, rgba(255,253,247,.96), rgba(248,245,233,.88));
+  box-shadow: 0 12px 30px rgba(45, 70, 47, .06);
+}
+.dashboard-hero {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(204, 190, 144, .62);
+  background: linear-gradient(125deg, rgba(255,253,247,.96), rgba(245,242,226,.9) 56%, rgba(225,236,219,.88));
+  box-shadow: 0 18px 50px rgba(45, 70, 47, .09);
 }
 
 body::after {

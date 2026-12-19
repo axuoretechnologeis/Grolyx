@@ -65,7 +65,7 @@ export function ReportForm({ businessId, businessName, kpis, today, initial }: {
   }
 
   return (
-    <form onSubmit={submit} className="rounded-2xl border border-border bg-card p-4 sm:p-6">
+    <form onSubmit={submit} className="dashboard-surface rounded-2xl p-4 sm:p-6">
       <div className="flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-start sm:justify-between">
         <div><div className="flex items-center gap-2"><CalendarDays size={17} className="text-primary" /><h2 className="font-semibold">Daily report</h2></div><p className="mt-1 text-sm text-muted-foreground">{businessName}</p></div>
         {savedForDate && savedForDate === date && <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-emerald/20 bg-emerald/10 px-2.5 py-1.5 text-xs font-medium text-emerald"><Check size={13} /> Submitted for this date</span>}

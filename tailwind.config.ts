@@ -24,7 +24,7 @@ const config: Config = {
         coral: "#EF4444",
       },
       boxShadow: {
-        glow: "0 18px 70px rgba(255, 201, 0, .12)",
+        glow: "0 18px 42px rgba(39, 101, 61, .14)",
       },
       fontFamily: {
         sans: ["var(--font-geist)", "Inter", "ui-sans-serif", "system-ui", "sans-serif"],

@@ -171,7 +171,7 @@ export function Component({
       >
         <nav
           aria-label="Main"
-          className={cn("relative mx-auto flex w-fit max-w-full min-w-0 items-center justify-between gap-1 rounded-full border border-border px-1 py-1.5 backdrop-blur-xl backdrop-saturate-150 transition-[background-color,box-shadow] duration-300 sm:gap-2 sm:px-2 sm:py-2 lg:gap-4 2xl:gap-5 2xl:px-3 2xl:py-2.5", scrolled ? "bg-background/90 shadow-xl shadow-black/30" : "bg-background/80 shadow-lg shadow-black/20")}
+          className={cn("relative mx-auto flex w-fit max-w-full min-w-0 items-center justify-between gap-1 rounded-full border border-border px-1 py-1.5 backdrop-blur-xl backdrop-saturate-150 transition-[background-color,box-shadow] duration-300 sm:gap-2 sm:px-2 sm:py-2 lg:gap-4 2xl:gap-5 2xl:px-3 2xl:py-2.5", scrolled ? "bg-background/90 shadow-xl shadow-[#27462e]/10" : "bg-background/80 shadow-lg shadow-[#27462e]/8")}
         >
           <span aria-hidden="true" className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
           <a
@@ -210,7 +210,7 @@ export function Component({
               exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8, scale: .97 }}
               transition={reduceMotion ? { duration: .1 } : SPRING}
               style={{ transformOrigin: "top center" }}
-              className="absolute inset-x-0 top-full mx-auto mt-2 w-full max-w-[28rem] rounded-3xl border border-border bg-background/95 p-2 shadow-xl shadow-black/40 backdrop-blur-xl backdrop-saturate-150 md:hidden"
+              className="absolute inset-x-0 top-full mx-auto mt-2 w-full max-w-[28rem] rounded-3xl border border-border bg-background/95 p-2 shadow-xl shadow-[#27462e]/15 backdrop-blur-xl backdrop-saturate-150 md:hidden"
             >
               <NavLinks active={active} hovered={hovered} items={navItems} layoutId={"nav-pill-" + mobileId} onHover={setHovered} onSelect={handleSelect} reduceMotion={reduceMotion} vertical />
               <div className="mt-2 border-t border-border p-1 pt-3">
