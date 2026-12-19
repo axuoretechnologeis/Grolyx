@@ -7,6 +7,8 @@ import { cn, formatCurrency, todayIsoDate } from "@/lib/utils";
 import { dbConnect } from "@/server/db/connection";
 import Business from "@/server/models/Business";
 import DailyReport from "@/server/models/DailyReport";
+import User from "@/server/models/User";
+import { getBusinessLimit, getEntitledPlan, PLAN_CATALOG } from "@/server/billing/plans";
 
 type Card = { id: string; name: string; industry: string; headCount: number; kpiCount: number; report: null | { metricsData: Record<string, unknown>; reportDate: string }; revenue: number };
 
@@ -15,6 +17,10 @@ export default async function DashboardPage() {
   if (!session?.user) redirect("/login");
   if (session.user.roleContext === "head") redirect("/head/dashboard");
   await dbConnect();
+  const owner = await User.findById(session.user.id).select("plan billingStatus billingCurrentEnd");
+  if (!owner) redirect("/login");
+  const entitledPlan = getEntitledPlan(owner);
+  const businessLimit = getBusinessLimit(owner);
   const businesses = await Business.find({ ownerId: session.user.id, isArchived: false }).sort({ createdAt: -1 });
   const businessIds = businesses.map((business) => business._id);
   const today = todayIsoDate();
@@ -40,7 +46,7 @@ export default async function DashboardPage() {
             <h1 id="overview-title" className="mt-4 text-balance text-3xl font-semibold leading-tight tracking-[-0.035em] sm:text-4xl">Your portfolio, <span className="text-[#a87d1e]">at a glance.</span></h1>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base">Today’s numbers and reporting status across your businesses.</p>
           </div>
-          <Link href="/dashboard/businesses/new" className="btn-gold group inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold text-primary-foreground transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:w-auto"><Plus size={16} /> Add a business</Link>
+          <div className="flex flex-col gap-2 sm:items-end"><p className="text-xs font-medium text-muted-foreground">{PLAN_CATALOG[entitledPlan].name} · {cards.length} of {businessLimit} businesses</p><Link href={cards.length >= businessLimit ? "/dashboard/billing" : "/dashboard/businesses/new"} className="btn-gold group inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold text-primary-foreground transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:w-auto">{cards.length >= businessLimit ? <>View plans <ArrowRight size={16} /></> : <><Plus size={16} /> Add a business</>}</Link></div>
         </div>
       </section>
 
@@ -80,7 +86,7 @@ export default async function DashboardPage() {
               <div className="relative mt-4 flex items-center gap-4 text-xs text-muted-foreground"><span>{business.kpiCount} daily metrics</span><span aria-hidden="true" className="h-1 w-1 rounded-full bg-white/20" /><span>{business.headCount ? "Head appointed" : "No active head"}</span></div>
             </Link>;
           })}
-          <Link href="/dashboard/businesses/new" className="group flex min-h-60 flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-white/35 p-6 text-center transition-all hover:border-primary/35 hover:bg-primary/[0.035] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"><div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-border bg-white/70 text-primary transition-all group-hover:border-primary/25 group-hover:bg-primary/[0.08]"><Plus size={19} /></div><p className="mt-4 font-semibold">Add another business</p><p className="mt-2 max-w-xs text-sm leading-6 text-muted-foreground">Give your next team a shared place for daily reporting.</p><span className="mt-4 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-primary">Create business <ArrowRight size={15} /></span></Link>
+          {cards.length < businessLimit ? <Link href="/dashboard/businesses/new" className="group flex min-h-60 flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-white/35 p-6 text-center transition-all hover:border-primary/35 hover:bg-primary/[0.035] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"><div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-border bg-white/70 text-primary transition-all group-hover:border-primary/25 group-hover:bg-primary/[0.08]"><Plus size={19} /></div><p className="mt-4 font-semibold">Add another business</p><p className="mt-2 max-w-xs text-sm leading-6 text-muted-foreground">Give your next team a shared place for daily reporting.</p><span className="mt-4 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-primary">Create business <ArrowRight size={15} /></span></Link> : <Link href="/dashboard/billing" className="dashboard-surface group flex min-h-60 flex-col items-center justify-center rounded-2xl border-dashed p-6 text-center transition-all hover:border-primary/35 hover:bg-primary/[0.035]"><div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-primary/20 bg-primary/[0.08] text-primary"><ArrowRight size={19} /></div><p className="mt-4 font-semibold">Business limit reached</p><p className="mt-2 max-w-xs text-sm leading-6 text-muted-foreground">Your {PLAN_CATALOG[entitledPlan].name.replace("GrolyX ", "")} plan includes {businessLimit} businesses.</p><span className="mt-4 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-primary">View plan options <ArrowRight size={15} /></span></Link>}
         </div> : <div className="dashboard-surface relative rounded-[28px] border-dashed px-5 py-14 text-center sm:px-10">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 hero-grid opacity-15" /><div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-0 h-52 w-52 -translate-x-1/2 rounded-full bg-primary/[0.08] blur-[90px]" />
           <div className="relative mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-primary/20 bg-primary/[0.08] text-primary"><Sparkles size={23} /></div><h2 className="relative mt-5 text-xl font-semibold">Start with one business</h2><p className="relative mx-auto mt-2 max-w-lg leading-6 text-muted-foreground">Add the company and daily metrics you want to follow. You can invite a business head whenever you’re ready.</p><Link href="/dashboard/businesses/new" className="btn-gold relative mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold text-primary-foreground transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"><Plus size={16} /> Add your first business</Link>

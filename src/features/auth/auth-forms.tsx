@@ -39,7 +39,7 @@ export function LoginForm({ callbackUrl, defaultRole = "owner" }: { callbackUrl?
   );
 }
 
-export function RegisterForm() {
+export function RegisterForm({ selectedPlan = null }: { selectedPlan?: "free" | "growth" | "portfolio" | null }) {
   const router = useRouter();
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -55,16 +55,19 @@ export function RegisterForm() {
     });
     const result = await response.json();
     if (!response.ok) { setError(result.error || "Could not create your account."); setLoading(false); return; }
-    router.push("/login?registered=1");
+    const next = new URLSearchParams({ registered: "1" });
+    if (selectedPlan) next.set("plan", selectedPlan);
+    router.push("/login?" + next.toString());
   }
   return (
     <form onSubmit={submit} className="space-y-5">
+      {selectedPlan && <div className="rounded-xl border border-primary/20 bg-primary/[0.05] px-4 py-3 text-sm"><p className="font-semibold text-foreground">Selected plan: {selectedPlan === "free" ? "GrolyX Free" : selectedPlan === "growth" ? "GrolyX Growth · ₹999/month" : "GrolyX Portfolio · ₹1,499/month"}</p><p className="mt-1 text-xs leading-5 text-muted-foreground">After creating your account, sign in to continue to plan setup. Paid plan access starts only after Razorpay confirms your subscription.</p></div>}
       <div><Label htmlFor="fullName">Full name</Label><Input id="fullName" name="fullName" autoComplete="name" placeholder="Your name" minLength={2} maxLength={100} required /></div>
       <div><Label htmlFor="email">Work email</Label><Input id="email" name="email" type="email" autoComplete="email" placeholder="you@company.com" required /></div>
       <div><Label htmlFor="password">Password</Label><Input id="password" name="password" type="password" autoComplete="new-password" minLength={10} placeholder="At least 10 characters" required /><p className="mt-2 text-xs text-muted-foreground">Use at least 10 characters. A password manager is welcome.</p></div>
-      {error && <p role="alert" className="rounded-xl border border-coral/30 bg-coral/10 px-3 py-2.5 text-sm text-coral">{error}</p>}
+      {error && <p role="alert" className="rounded-xl border border-coral/30 bg-coral/10 px-3 py-2.5 text-sm text-coral">{error}{error.includes("already exists") && <> <Link href={selectedPlan && selectedPlan !== "free" ? "/login?plan=" + selectedPlan : "/login"} className="font-semibold underline underline-offset-2">Sign in to continue</Link></>}</p>}
       <Button type="submit" className="w-full" disabled={loading}>{loading ? <><LoaderCircle size={16} className="animate-spin" /> Creating workspace…</> : <>Create owner account <ArrowRight size={16} /></>}</Button>
-      <p className="text-center text-sm text-muted-foreground">Already have an account? <Link href="/login" className="font-semibold text-primary hover:underline">Sign in</Link></p>
+      <p className="text-center text-sm text-muted-foreground">Already have an account? <Link href={selectedPlan && selectedPlan !== "free" ? "/login?plan=" + selectedPlan : "/login"} className="font-semibold text-primary hover:underline">Sign in</Link></p>
     </form>
   );
 }

@@ -17,7 +17,7 @@ export async function DashboardShell({
   const session = await auth();
   if (!session?.user) redirect("/login");
   const homeHref = role === "head" ? "/head/dashboard" : "/dashboard";
-  const nav = role === "head" ? [{ label: "My daily reports", href: "/head/dashboard", key: "reports" }] : [{ label: "Overview", href: "/dashboard", key: "overview" }];
+  const nav = role === "head" ? [{ label: "My daily reports", href: "/head/dashboard", key: "reports" }] : [{ label: "Overview", href: "/dashboard", key: "overview" }, { label: "Plan & billing", href: "/dashboard/billing", key: "billing" }];
   return (
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-30 border-b border-border bg-background/90 shadow-[0_8px_28px_-24px_rgba(37,72,46,.32)] backdrop-blur-xl">

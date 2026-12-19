@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { Plus, Save, Trash2 } from "lucide-react";
 import { KPI_TEMPLATES, type KpiType } from "@/features/businesses/templates";
 import { Button } from "@/components/ui/button";
@@ -16,6 +17,7 @@ export function BusinessForm({ initial }: { initial?: BusinessInitial }) {
   const router = useRouter();
   const [kpis, setKpis] = useState<Kpi[]>(initial?.kpis?.length ? initial.kpis : KPI_TEMPLATES.map((item) => ({ ...item })));
   const [error, setError] = useState("");
+  const [limitReached, setLimitReached] = useState(false);
   const [loading, setLoading] = useState(false);
   function patchKpi(index: number, field: keyof Kpi, value: string | boolean) {
     setKpis((current) => current.map((item, itemIndex) => itemIndex === index ? { ...item, [field]: value } : item));
@@ -24,11 +26,12 @@ export function BusinessForm({ initial }: { initial?: BusinessInitial }) {
     event.preventDefault();
     setLoading(true);
     setError("");
+    setLimitReached(false);
     const form = new FormData(event.currentTarget);
     const payload = { name: String(form.get("name") || ""), websiteUrl: String(form.get("websiteUrl") || ""), industry: String(form.get("industry") || ""), description: String(form.get("description") || ""), kpis };
     const response = await fetch(initial?.id ? "/api/businesses/" + initial.id : "/api/businesses", { method: initial?.id ? "PATCH" : "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
     const result = await response.json();
-    if (!response.ok) { setError(result.error || "We could not save this business."); setLoading(false); return; }
+    if (!response.ok) { setError(result.error || "We could not save this business."); setLimitReached(result.code === "PLAN_LIMIT_REACHED"); setLoading(false); return; }
     router.push("/dashboard/business/" + (initial?.id || result.businessId));
     router.refresh();
   }
@@ -56,7 +59,7 @@ export function BusinessForm({ initial }: { initial?: BusinessInitial }) {
         </div>
         {kpis.length >= 20 && <p className="mt-3 text-xs text-muted-foreground">You can add up to 20 daily metrics.</p>}
       </section>
-      {error && <p role="alert" className="rounded-xl border border-coral/30 bg-coral/10 px-4 py-3 text-sm text-coral">{error}</p>}
+      {error && <p role="alert" className="rounded-xl border border-coral/30 bg-coral/10 px-4 py-3 text-sm text-coral">{error}{limitReached && <> <Link href="/dashboard/billing" className="font-semibold underline underline-offset-2">Compare plans</Link></>}</p>}
       <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end"><Button type="button" variant="secondary" onClick={() => initial?.id ? router.push("/dashboard/business/" + initial.id) : router.push("/dashboard")}>Cancel</Button><Button type="submit" disabled={loading}>{loading ? "Saving…" : <><Save size={16} /> {initial?.id ? "Save changes" : "Create business"}</>}</Button></div>
     </form>
   );
