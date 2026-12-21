@@ -74,7 +74,7 @@ export function SubscriptionCheckout({ plan, name, email, amountRupees, business
         subscription_id: result.subscriptionId,
         name: "Grolyx",
         description: (plan === "growth" ? "Growth" : "Portfolio") + " monthly plan · up to " + businessLimit + " businesses",
-        image: "/grolyx-mark.png",
+        image: "/grolyx-mark.png?v=5d7a229",
         prefill: { name, email },
         notes: { plan },
         theme: { color: "#1b5d3d" },

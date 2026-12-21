@@ -12,7 +12,7 @@ const geistSans = Geist({
 export const metadata: Metadata = {
   title: { default: "Grolyx — Daily operations, in focus", template: "%s · Grolyx" },
   description: "One clear view of every business. Daily reporting and analytics for multi-business teams.",
-  icons: { icon: "/grolyx-mark.png" },
+  icons: { icon: "/grolyx-mark.png?v=5d7a229" },
 };
 
 export const viewport: Viewport = {
