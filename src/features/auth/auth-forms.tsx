@@ -79,7 +79,7 @@ export function AuthPageFrame({ children, eyebrow, title, description }: { child
       <div className="landing-auth-card relative grid w-full max-w-6xl overflow-hidden rounded-[30px] border shadow-[0_30px_100px_rgba(48,66,42,.18)] md:grid-cols-[.9fr_1.1fr]">
         <div className="landing-auth-aside relative hidden min-h-[680px] flex-col justify-between overflow-hidden p-9 lg:p-12 md:flex">
           <div aria-hidden="true" className="absolute -left-20 bottom-10 h-64 w-64 rounded-full bg-[#d6c16a]/20 blur-[90px]" />
-          <Link href="/" className="relative inline-flex w-fit items-center rounded-md bg-[#fbf8ef] px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"><Image src="/grolyx-header-logo.png" alt="Grolyx" width={183} height={51} className="h-10 w-[148px] object-contain" priority /></Link>
+          <Link href="/" className="relative inline-flex w-fit items-center rounded-md bg-[#fbf8ef] px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"><Image src="/grolyx-header-logo.png" alt="Grolyx" width={183} height={51} className="h-12 w-[148px] object-cover object-top" priority /></Link>
           <div className="relative"><p className="text-xs font-semibold uppercase tracking-[.2em] text-[#a87d1e]">Daily operations, in focus</p><h2 className="mt-4 text-3xl font-semibold leading-tight tracking-[-0.02em] text-[#173a28] lg:text-4xl">Make every business easier to run.</h2><p className="mt-4 max-w-sm text-sm leading-6 text-[#59675c]">A consistent daily picture for the people leading the work and the people seeing the whole portfolio.</p></div>
           <p className="relative text-xs text-[#637064]">One workspace. A clearer next move.</p>
         </div>

@@ -124,7 +124,7 @@ export default function HomePage() {
           <div className="grid gap-9 border-b border-white/15 pb-8 sm:grid-cols-2 lg:grid-cols-[1.35fr_.8fr_.95fr_1.1fr] lg:gap-12 lg:pb-10">
             <div>
               <Link href="/" aria-label="GrolyX home" className="inline-flex items-center rounded-xl bg-[#fbf8ef] px-2.5 py-1.5">
-                <Image src="/grolyx-header-logo.png" alt="GrolyX" width={183} height={51} className="h-10 w-[145px] object-contain" />
+                <Image src="/grolyx-header-logo.png" alt="GrolyX" width={183} height={51} className="h-12 w-[145px] object-cover object-top" />
               </Link>
               <p className="mt-4 max-w-[19rem] text-sm leading-6 text-white/65 sm:text-base">Built for business owners and the teams they trust.</p>
             </div>
@@ -143,13 +143,14 @@ export default function HomePage() {
                 <Link href="/register" className="transition hover:text-[#edcc66]">Create account</Link>
                 <Link href="/privacy" className="transition hover:text-[#edcc66]">Privacy</Link>
                 <Link href="/terms" className="transition hover:text-[#edcc66]">Terms</Link>
+                <Link href="/cancellation-refunds" className="transition hover:text-[#edcc66]">Cancellation &amp; refunds</Link>
               </nav>
             </div>
             <div>
               <h2 className="text-sm font-semibold text-white sm:text-base">Contact us</h2>
               <p className="mt-4 max-w-[20rem] text-sm leading-6 text-white/65 sm:text-base">Questions about your workspace or getting started?</p>
-              <a href="mailto:support@grolyx.com" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#edc323] transition hover:text-[#ffe27a] sm:text-base">
-                support@grolyx.com <ArrowRight size={18} />
+              <a href="mailto:info.grolyx@gmail.com" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#edc323] transition hover:text-[#ffe27a] sm:text-base">
+                info.grolyx@gmail.com <ArrowRight size={18} />
               </a>
             </div>
           </div>

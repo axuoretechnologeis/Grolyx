@@ -78,7 +78,7 @@ export function LandingNavbar() {
           aria-label="Grolyx home"
           className="flex h-11 shrink-0 items-center rounded-md transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c59b28]"
         >
-          <Image src="/grolyx-header-logo.png" alt="Grolyx" width={183} height={51} priority className="h-10 w-[146px] object-contain sm:h-12 sm:w-[166px]" />
+          <Image src="/grolyx-header-logo.png" alt="Grolyx" width={183} height={51} priority className="h-12 w-[146px] object-cover object-top sm:h-14 sm:w-[166px]" />
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-2 md:flex lg:gap-5">

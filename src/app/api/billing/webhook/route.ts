@@ -43,7 +43,8 @@ export async function POST(request: Request) {
     await dbConnect();
     const eventAt = typeof event.created_at === "number" ? new Date(event.created_at * 1000) : new Date();
     const update: Record<string, unknown> = { billingStatus: status, billingLastEventAt: eventAt };
-    if (typeof subscription.current_end === "number" && subscription.current_end > 0) update.billingCurrentEnd = new Date(subscription.current_end * 1000);
+    if (typeof subscription.current_end === "number" && subscription.current_end > 0 && status !== "cancelled") update.billingCurrentEnd = new Date(subscription.current_end * 1000);
+    if (status === "cancelled") update.billingCurrentEnd = eventAt;
     if (status === "cancelled" || status === "completed") update.billingCancelAtPeriodEnd = false;
 
     await User.updateOne({

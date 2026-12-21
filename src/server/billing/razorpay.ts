@@ -4,8 +4,19 @@ export type RazorpaySubscription = {
   id: string;
   plan_id: string;
   status: string;
+  current_start?: number | null;
   current_end?: number | null;
   notes?: Record<string, string>;
+};
+
+export type RazorpayPayment = {
+  id: string;
+  subscription_id?: string | null;
+  status: string;
+  amount: number;
+  amount_refunded?: number;
+  currency: string;
+  created_at: number;
 };
 
 export type RazorpayPlan = {

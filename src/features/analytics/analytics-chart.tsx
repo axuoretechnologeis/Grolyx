@@ -12,7 +12,7 @@ export function AnalyticsChart({ points, metricName, currency }: { points: Point
   const visible = useMemo(() => range === "custom"
     ? points.filter((point) => (!fromDate || point.date >= fromDate) && (!toDate || point.date <= toDate))
     : points.slice(-range), [points, range, fromDate, toDate]);
-  const formatter = (value: number) => currency ? "$" + new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(value) : new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(value);
+  const formatter = (value: number) => currency ? "₹" + new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(value) : new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(value);
   return (
     <section className="dashboard-surface rounded-2xl p-4 sm:p-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
