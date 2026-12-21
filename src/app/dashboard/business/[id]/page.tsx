@@ -12,6 +12,7 @@ import User from "@/server/models/User";
 export default async function BusinessDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const session = await auth();
   if (!session?.user) redirect("/login");
+  if (session.user.roleContext === "admin") redirect("/admin");
   if (session.user.roleContext === "head") redirect("/head/dashboard");
   const { id } = await params;
   if (!Types.ObjectId.isValid(id)) notFound();

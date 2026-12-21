@@ -12,6 +12,7 @@ import { getBusinessLimit, getEntitledPlan, PLAN_CATALOG } from "@/server/billin
 export default async function NewBusinessPage() {
   const session = await auth();
   if (!session?.user) redirect("/login");
+  if (session.user.roleContext === "admin") redirect("/admin");
   if (session.user.roleContext !== "owner") redirect("/head/dashboard");
   await dbConnect();
   const owner = await User.findById(session.user.id).select("plan billingStatus billingCurrentEnd");

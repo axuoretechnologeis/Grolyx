@@ -5,7 +5,7 @@ const UserSchema = new Schema(
     fullName: { type: String, required: true, trim: true, maxlength: 100 },
     email: { type: String, required: true, unique: true, lowercase: true, trim: true, index: true },
     passwordHash: { type: String, required: true, select: false },
-    roles: { type: [{ type: String, enum: ["owner", "head"] }], default: ["owner"] },
+    roles: { type: [{ type: String, enum: ["owner", "head", "admin"] }], default: ["owner"] },
     plan: { type: String, enum: ["free", "growth", "portfolio"], default: "free" },
     billingStatus: { type: String, enum: ["none", "created", "authenticated", "active", "pending", "halted", "paused", "cancelled", "completed", "expired"], default: "none" },
     razorpaySubscriptionId: { type: String, default: null, index: true },

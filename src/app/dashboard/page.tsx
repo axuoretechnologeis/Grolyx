@@ -15,6 +15,7 @@ type Card = { id: string; name: string; industry: string; headCount: number; kpi
 export default async function DashboardPage() {
   const session = await auth();
   if (!session?.user) redirect("/login");
+  if (session.user.roleContext === "admin") redirect("/admin");
   if (session.user.roleContext === "head") redirect("/head/dashboard");
   await dbConnect();
   const owner = await User.findById(session.user.id).select("plan billingStatus billingCurrentEnd");

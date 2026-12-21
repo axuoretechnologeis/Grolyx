@@ -18,16 +18,19 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         const email = String(credentials?.email ?? "").trim().toLowerCase();
         const password = String(credentials?.password ?? "");
         const requestedRole = credentials?.roleContext;
-        const roleContext = requestedRole === "head" || requestedRole === "admin" ? requestedRole : "owner";
         if (!email || !password) return null;
         await dbConnect();
         const user = await User.findOne({ email }).select("+passwordHash");
         if (!user) return null;
-        if (roleContext === "admin") {
-          const adminEmails = (process.env.ADMIN_EMAILS || "").split(",").map((value) => value.trim().toLowerCase()).filter(Boolean);
-          if (!adminEmails.includes(email)) return null;
-        } else if (!user.roles.includes(roleContext)) return null;
         if (!(await bcrypt.compare(password, user.passwordHash))) return null;
+        const adminEmails = (process.env.ADMIN_EMAILS || "").split(",").map((value) => value.trim().toLowerCase()).filter(Boolean);
+        const isAdmin = user.roles.includes("admin") || adminEmails.includes(email);
+        if (isAdmin && !user.roles.includes("admin")) {
+          user.roles.push("admin");
+          await user.save();
+        }
+        const roleContext = isAdmin ? "admin" : requestedRole === "head" ? "head" : "owner";
+        if (!isAdmin && !user.roles.includes(roleContext)) return null;
         return {
           id: user._id.toString(),
           name: user.fullName,

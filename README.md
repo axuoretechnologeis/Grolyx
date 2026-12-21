@@ -12,6 +12,7 @@ Grolyx is a multi-business daily reporting workspace for business owners and the
 - Owner overview, per-business charts, submission status, and searchable report history.
 - Resend-powered business-head invitations with expiring, one-time acceptance links.
 - Razorpay monthly subscriptions, server-side payment verification, signed webhook updates, and plan-based business limits.
+- Vercel Web Analytics page views through the shared Next.js root layout.
 - Cream, evergreen, and muted-gold responsive interface using the supplied Grolyx brand assets.
 
 ## Local setup
@@ -55,7 +56,11 @@ All protected API routes resolve the session and query ownership or business-hea
 
 ## Admin dashboard
 
-Register an account, then add its email to ADMIN_EMAILS in Vercel (and redeploy) to allow Admin sign-in at /login. The server checks this allowlist on sign-in and on /admin. Plan counts reflect verified Razorpay subscriptions. Last-active tracking and account suspension are not connected yet.
+To create the first admin, register or use an existing account with the email you want for the admin login. Add that email to `ADMIN_EMAILS` in Vercel and redeploy. Sign in with the same email and password on the normal login form; the server grants the admin role automatically and saves it to MongoDB. Remove the bootstrap email from `ADMIN_EMAILS` after the first successful admin sign-in. Admins can update their login email or password from `/admin/settings`; the server checks the current password and stores the new password as a hash. Plan counts reflect verified Razorpay subscriptions. Last-active tracking and account suspension are not connected yet.
+
+## Web Analytics
+
+The app renders the official `@vercel/analytics` component from the root layout. Web Analytics is enabled for the Grolyx Vercel project. After deployment and real visits, page-view data appears in the Vercel project’s Analytics section.
 
 ## Project structure
 
