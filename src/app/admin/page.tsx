@@ -1,5 +1,4 @@
 import { redirect } from "next/navigation";
-import Link from "next/link";
 import { Activity, Building2, Users } from "lucide-react";
 import { AdminUsersTable, type AdminUserRow } from "@/features/admin/admin-users-table";
 import { dbConnect } from "@/server/db/connection";
@@ -37,7 +36,7 @@ export default async function AdminPage() {
 
   return <main className="min-h-dvh bg-background px-4 py-8 sm:px-6 lg:px-8">
     <div className="mx-auto max-w-7xl">
-      <header className="dashboard-hero mb-8 flex flex-col gap-4 rounded-[28px] px-5 py-7 sm:flex-row sm:items-end sm:justify-between sm:px-8 sm:py-8"><div><p className="text-xs font-semibold uppercase tracking-[.18em] text-primary">GROLYX ADMIN</p><h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">User monitoring</h1><p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">A view of registered accounts and the businesses in their workspaces.</p></div><Link href="/admin/settings" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-primary/20 bg-primary/[0.06] px-4 text-sm font-semibold text-primary transition-colors hover:bg-primary/10">Login credentials</Link></header>
+      <header className="dashboard-hero mb-8 flex flex-col gap-4 rounded-[28px] px-5 py-7 sm:flex-row sm:items-end sm:justify-between sm:px-8 sm:py-8"><div><p className="text-xs font-semibold uppercase tracking-[.18em] text-primary">GROLYX ADMIN</p><h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">User monitoring</h1><p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">A view of registered accounts and the businesses in their workspaces.</p></div><p className="text-sm font-medium text-muted-foreground">Admin login managed in Vercel</p></header>
       <section aria-label="Platform metrics" className="mb-8 grid gap-4 md:grid-cols-3">
         <Metric icon={<Users size={18} />} label="Total users" value={users.length.toLocaleString()} note="Registered accounts" />
         <div className="dashboard-surface p-5"><div className="flex items-center gap-2 text-sm text-muted-foreground"><Activity size={18} className="text-primary" />Plan overview</div><p className="mt-4 text-2xl font-semibold">Paid access</p><div className="mt-3 flex flex-wrap gap-2 text-xs"><span className="rounded-full border border-border bg-background px-2.5 py-1.5">Free · {planTotals.free}</span><span className="rounded-full border border-border bg-background px-2.5 py-1.5">Growth · {planTotals.growth}</span><span className="rounded-full border border-border bg-background px-2.5 py-1.5">Portfolio · {planTotals.portfolio}</span></div><p className="mt-3 text-xs text-muted-foreground">Counts reflect current paid access, based on verified Razorpay subscription state.</p></div>

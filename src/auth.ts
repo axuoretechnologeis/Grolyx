@@ -1,3 +1,4 @@
+import { randomBytes, timingSafeEqual } from "node:crypto";
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
@@ -19,18 +20,41 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         const password = String(credentials?.password ?? "");
         const requestedRole = credentials?.roleContext;
         if (!email || !password) return null;
+
+        const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+        const adminPassword = process.env.ADMIN_PASSWORD;
+        if (adminEmail && email === adminEmail) {
+          if (!adminPassword) return null;
+          const suppliedPassword = Buffer.from(password);
+          const configuredPassword = Buffer.from(adminPassword);
+          if (suppliedPassword.length !== configuredPassword.length || !timingSafeEqual(suppliedPassword, configuredPassword)) return null;
+          await dbConnect();
+          let admin = await User.findOne({ email });
+          if (!admin) {
+            admin = await User.create({
+              fullName: "Grolyx Admin",
+              email,
+              passwordHash: await bcrypt.hash(randomBytes(48).toString("hex"), 12),
+              roles: ["admin"],
+            });
+          } else if (!admin.roles.includes("admin")) {
+            admin.roles.push("admin");
+            await admin.save();
+          }
+          return {
+            id: admin._id.toString(),
+            name: admin.fullName,
+            email: admin.email,
+            roleContext: "admin",
+          };
+        }
+
         await dbConnect();
         const user = await User.findOne({ email }).select("+passwordHash");
         if (!user) return null;
         if (!(await bcrypt.compare(password, user.passwordHash))) return null;
-        const adminEmails = (process.env.ADMIN_EMAILS || "").split(",").map((value) => value.trim().toLowerCase()).filter(Boolean);
-        const isAdmin = user.roles.includes("admin") || adminEmails.includes(email);
-        if (isAdmin && !user.roles.includes("admin")) {
-          user.roles.push("admin");
-          await user.save();
-        }
-        const roleContext = isAdmin ? "admin" : requestedRole === "head" ? "head" : "owner";
-        if (!isAdmin && !user.roles.includes(roleContext)) return null;
+        const roleContext = requestedRole === "head" ? "head" : "owner";
+        if (!user.roles.includes(roleContext)) return null;
         return {
           id: user._id.toString(),
           name: user.fullName,

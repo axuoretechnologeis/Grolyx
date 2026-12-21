@@ -56,7 +56,7 @@ All protected API routes resolve the session and query ownership or business-hea
 
 ## Admin dashboard
 
-To create the first admin, register or use an existing account with the email you want for the admin login. Add that email to `ADMIN_EMAILS` in Vercel and redeploy. Sign in with the same email and password on the normal login form; the server grants the admin role automatically and saves it to MongoDB. Remove the bootstrap email from `ADMIN_EMAILS` after the first successful admin sign-in. Admins can update their login email or password from `/admin/settings`; the server checks the current password and stores the new password as a hash. Plan counts reflect verified Razorpay subscriptions. Last-active tracking and account suspension are not connected yet.
+Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in Vercel. Enter those credentials in the regular login form with Owner selected; the server authenticates them against the environment values, creates the admin role record in MongoDB if needed, and sends the session to `/admin`. These credentials are controlled in Vercel, not changed in the database UI. Keep `ADMIN_PASSWORD` server-only and do not use a `NEXT_PUBLIC_` prefix. Plan counts reflect verified Razorpay subscriptions. Last-active tracking and account suspension are not connected yet.
 
 ## Web Analytics
 
