@@ -19,6 +19,19 @@ type CheckoutOptions = {
   modal: { ondismiss: () => void };
 };
 
+async function readApiResponse<T extends { error?: string }>(response: Response): Promise<T> {
+  const body = await response.text();
+  if (!body.trim()) {
+    throw new Error(`The billing service returned an empty response (HTTP ${response.status}). Refresh and try again.`);
+  }
+
+  try {
+    return JSON.parse(body) as T;
+  } catch {
+    throw new Error(`The billing service returned an invalid response (HTTP ${response.status}). Refresh and try again.`);
+  }
+}
+
 declare global {
   interface Window {
     Razorpay?: new (options: CheckoutOptions) => {
@@ -65,7 +78,7 @@ export function SubscriptionCheckout({ plan, name, email, amountRupees, business
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ plan }),
       });
-      const result = await response.json();
+      const result = await readApiResponse<{ error?: string; keyId: string; subscriptionId: string }>(response);
       if (!response.ok) throw new Error(result.error || "We could not start secure checkout.");
       if (!await loadRazorpayCheckout() || !window.Razorpay) throw new Error("Razorpay Checkout did not load. Check your connection and try again.");
 
@@ -86,7 +99,7 @@ export function SubscriptionCheckout({ plan, name, email, amountRupees, business
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify(payment),
             });
-            const verified = await verification.json();
+            const verified = await readApiResponse<{ error?: string; message?: string }>(verification);
             if (!verification.ok) throw new Error(verified.error || "Payment verification failed.");
             setMessage(verified.message || "Razorpay is confirming your subscription.");
             router.refresh();

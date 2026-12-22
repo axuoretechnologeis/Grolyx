@@ -6,10 +6,10 @@ import { razorpayRequest, type RazorpayPlan, type RazorpaySubscription } from "@
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
-  const context = await requireRoleContext("owner");
-  if (!context) return NextResponse.json({ error: "Please sign in as an owner." }, { status: 401 });
-
   try {
+    const context = await requireRoleContext("owner");
+    if (!context) return NextResponse.json({ error: "Please sign in as an owner." }, { status: 401 });
+
     const body = await request.json();
     const plan = body?.plan;
     if (!isPaidPlan(plan)) return NextResponse.json({ error: "Choose the Growth or Portfolio plan." }, { status: 400 });
@@ -55,7 +55,8 @@ export async function POST(request: Request) {
     await context.user.save();
 
     return NextResponse.json({ keyId, subscriptionId: created.id, plan: PLAN_CATALOG[plan] }, { status: 201 });
-  } catch {
+  } catch (error) {
+    console.error("Razorpay subscription creation failed", error);
     return NextResponse.json({ error: "We could not start checkout. Please check your Razorpay setup and try again." }, { status: 502 });
   }
 }
