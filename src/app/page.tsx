@@ -124,7 +124,7 @@ export default function HomePage() {
           <div className="grid gap-9 border-b border-white/15 pb-8 sm:grid-cols-2 lg:grid-cols-[1.35fr_.8fr_.95fr_1.1fr] lg:gap-12 lg:pb-10">
             <div>
               <Link href="/" aria-label="GrolyX home" className="inline-flex items-center rounded-xl bg-[#fbf8ef] px-2.5 py-1.5">
-                <Image src="/grolyx-header-logo.png?v=5d7a229" alt="GrolyX" width={183} height={51} className="h-12 w-[145px] object-cover object-top" />
+                <Image src="/grolyx-header-logo.png" alt="GrolyX" width={183} height={51} className="h-12 w-[145px] object-cover object-top" />
               </Link>
               <p className="mt-4 max-w-[19rem] text-sm leading-6 text-white/65 sm:text-base">Built for business owners and the teams they trust.</p>
             </div>
